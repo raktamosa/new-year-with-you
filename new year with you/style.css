@@ -161,3 +161,4 @@ section{min-height:100%;gap:.9rem}
   .galeri .foto{flex:1;min-width:0;width:auto;max-width:92px;height:112px}
   .galeri .foto .sisi img{width:100%;height:80px;flex:none;object-fit:contain}
 }
+.galeri .foto .sisi img{object-fit:cover;object-position:top}
