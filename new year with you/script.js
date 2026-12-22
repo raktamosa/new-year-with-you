@@ -20,12 +20,21 @@ function putar() {
     .catch(() => $('#musik').textContent = 'Putar lagu');
 }
 $('#musik').onclick = () => {
-  if (lagu.paused) return putar();
+  if (lagu.paused) {
+    dijeda = false;
+    return putar();
+  }
+  dijeda = true;
   lagu.pause();
   $('#musik').textContent = 'Putar lagu';
 };
 
-$('#hati').onclick = () => { putar(); hujanHati(18); buka(1); };
+let dijeda = false;
+document.addEventListener('click', e => {
+  if (lagu.paused && !dijeda && e.target.closest('button:not(#musik), #langit, .surat')) putar();
+}, true);
+
+$('#hati').onclick = () => { hujanHati(18); buka(1); };
 
 function hujanHati(jumlah) {
   for (let i = 0; i < jumlah; i++) {
@@ -56,14 +65,21 @@ document.querySelectorAll('.foto').forEach(f => f.onclick = () => {
 });
 
 const kanvas = $('#kanvas'), kuas = kanvas.getContext('2d');
-let percikan = [], bintang = [];
+let percikan = [], bintang = [], kelopak = [];
 function ukur() {
   kanvas.width = innerWidth;
   kanvas.height = innerHeight;
   bintang = Array.from({ length: 80 }, () => [Math.random() * innerWidth, Math.random() * innerHeight, Math.random() * 6]);
+  kelopak = Array.from({ length: innerWidth < 600 ? 22 : 40 }, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    besar: 5 + Math.random() * 8,
+    turun: .4 + Math.random() * .8,
+    fase: Math.random() * 6
+  }));
 }
 let roket = [], kilat = 0;
-const palet = ['#e3cfae', '#dfb0b6', '#b4c2c9', '#cdbbe0', '#f4eee7'];
+const palet = ['#e9a23b', '#e27d93', '#6f92c9', '#9d82c4', '#e8826b'];
 const acak = () => palet[Math.floor(Math.random() * palet.length)];
 
 function percik(x, y, dx, dy, warna) {
@@ -80,7 +96,7 @@ function ledakkan(x, y) {
     percik(x, y, Math.cos(t) * Math.random() * 4 * skala, Math.sin(t) * Math.random() * 4 * skala, dalam);
     const hx = 16 * Math.sin(t) ** 3;
     const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-    percik(x, y, hx * .24 * skala, hy * .24 * skala, '#dfb0b6');
+    percik(x, y, hx * .24 * skala, hy * .24 * skala, '#e27d93');
   }
   kilat = .07;
 }
@@ -96,6 +112,27 @@ function gambar(waktu) {
     kuas.globalAlpha = .4 + Math.sin(waktu / 600 + fase) * .35;
     kuas.fillRect(x, y, 2, 2);
   });
+  kelopak.forEach(k => {
+    k.y += k.turun;
+    k.x += Math.sin(waktu / 900 + k.fase) * .7;
+    if (k.y > innerHeight + 20) {
+      k.y = -20;
+      k.x = Math.random() * innerWidth;
+    }
+    kuas.globalAlpha = .6;
+    kuas.fillStyle = k.fase > 3 ? '#f2aebc' : '#f6c7b6';
+    kuas.beginPath();
+    kuas.ellipse(k.x, k.y, k.besar, k.besar * .6, waktu / 1200 + k.fase, 0, Math.PI * 2);
+    kuas.fill();
+  });
+  for (let i = 0; i < bintang.length; i += 4) {
+    const [x, y, fase] = bintang[i];
+    kuas.globalAlpha = .5 + Math.sin(waktu / 500 + fase) * .45;
+    kuas.fillStyle = '#fff';
+    kuas.beginPath();
+    kuas.arc(x, y, 3, 0, Math.PI * 2);
+    kuas.fill();
+  }
   if (kilat > 0) {
     kuas.globalAlpha = kilat;
     kuas.fillRect(0, 0, kanvas.width, kanvas.height);
@@ -175,14 +212,17 @@ function ketikSurat() {
   kertas.textContent = '';
   $('.penulis').classList.add('sibuk');
   halaman[3].classList.add('belum');
+  const selesai = () => {
+    clearInterval(mesin);
+    kertas.textContent = isi;
+    $('.penulis').classList.remove('sibuk');
+    halaman[3].classList.remove('belum');
+  };
   const mesin = setInterval(() => {
     kertas.textContent = isi.slice(0, ++i);
-    if (i >= isi.length) {
-      clearInterval(mesin);
-      $('.penulis').classList.remove('sibuk');
-      halaman[3].classList.remove('belum');
-    }
+    if (i >= isi.length) selesai();
   }, 35);
+  $('.surat').onclick = selesai;
 }
 
 let kabur = 0;
