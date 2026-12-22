@@ -79,7 +79,7 @@ function ukur() {
   }));
 }
 let roket = [], kilat = 0;
-const palet = ['#e9a23b', '#e27d93', '#6f92c9', '#9d82c4', '#e8826b'];
+const palet = ['#b4546f', '#d9728b', '#e59cae', '#c9657d', '#efb4c0'];
 const acak = () => palet[Math.floor(Math.random() * palet.length)];
 
 function percik(x, y, dx, dy, warna) {
@@ -96,7 +96,7 @@ function ledakkan(x, y) {
     percik(x, y, Math.cos(t) * Math.random() * 4 * skala, Math.sin(t) * Math.random() * 4 * skala, dalam);
     const hx = 16 * Math.sin(t) ** 3;
     const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-    percik(x, y, hx * .24 * skala, hy * .24 * skala, '#e27d93');
+    percik(x, y, hx * .24 * skala, hy * .24 * skala, '#d9728b');
   }
   kilat = .07;
 }
@@ -120,7 +120,7 @@ function gambar(waktu) {
       k.x = Math.random() * innerWidth;
     }
     kuas.globalAlpha = .6;
-    kuas.fillStyle = k.fase > 3 ? '#f2aebc' : '#f6c7b6';
+    kuas.fillStyle = k.fase > 3 ? '#eeb4c1' : '#f5ccd4';
     kuas.beginPath();
     kuas.ellipse(k.x, k.y, k.besar, k.besar * .6, waktu / 1200 + k.fase, 0, Math.PI * 2);
     kuas.fill();
