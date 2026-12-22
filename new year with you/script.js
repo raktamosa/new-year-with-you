@@ -144,6 +144,8 @@ function nyalakan(x, y) {
   const penutup = urutan === daftar.length;
   luncurkan(x, y, () => {
     sedangTerbang = false;
+    const petunjuk = $('#petunjuk');
+    petunjuk.textContent = penutup ? petunjuk.dataset.habis : petunjuk.dataset.lagi;
     teks.textContent = harapan;
     teks.style.animation = 'none';
     teks.offsetWidth;
@@ -172,11 +174,13 @@ function ketikSurat() {
   kertas.style.minHeight = kertas.offsetHeight + 'px';
   kertas.textContent = '';
   $('.penulis').classList.add('sibuk');
+  halaman[3].classList.add('belum');
   const mesin = setInterval(() => {
     kertas.textContent = isi.slice(0, ++i);
     if (i >= isi.length) {
       clearInterval(mesin);
       $('.penulis').classList.remove('sibuk');
+      halaman[3].classList.remove('belum');
     }
   }, 35);
 }
