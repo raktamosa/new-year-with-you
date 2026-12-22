@@ -141,3 +141,11 @@ section{min-height:100%;gap:.9rem}
 @keyframes naikturun{to{translate:0 -5px}}
 
 .kita{color:var(--pipi)}
+
+.belum .surat + h2,.belum .jawab{visibility:hidden}
+.jawab,.surat + h2{transition:opacity .6s}
+.belum .jawab,.belum .surat + h2{opacity:0}
+.penulis .tangan{animation:nulis .45s ease-in-out infinite alternate}
+.penulis .jarum{transform-origin:86px 18px;animation:putar 8s linear infinite}
+.penulis.sibuk .tangan{animation-duration:.12s}
+.penulis.sibuk .jarum{animation-duration:.9s}
