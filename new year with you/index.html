@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Jemina, dari Udeputi</title>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tujuan="2027-01-01T00:00:00">
+
+<audio id="lagu" src="music/about you.mp3" loop></audio>
+<canvas id="kanvas"></canvas>
+<button id="musik">Putar lagu</button>
+
+<main>
+  <section class="aktif">
+    <p>Jemina, ada rindu yang dititipkan Udeputi</p>
+    <h1>Sebelum tahun berganti</h1>
+    <div class="hitung" id="hitung">
+      <div><b>0</b>hari</div><div><b>0</b>jam</div><div><b>0</b>menit</div><div><b>0</b>detik</div>
+    </div>
+    <button id="hati" aria-label="Buka hadiahnya"><svg viewBox="0 0 100 70" aria-hidden="true"><rect x="2" y="2" width="96" height="66" rx="6" fill="#f4eee7"/><path d="M4 66 44 34M96 66 56 34M4 5 50 43 96 5" fill="none" stroke="#c9b8ad" stroke-width="2"/><path d="M50 53C30 40 40 26 50 36C60 26 70 40 50 53Z" fill="#c7a0a4"/></svg></button>
+  </section>
+
+  <section>
+    <h2>Tiga kenang yang kujaga</h2>
+    <p>Sentuh potret <span class="kita">kita</span>, dengarkan bisiknya</p>
+    <div class="galeri">
+      <button class="foto"><span class="isi">
+        <span class="sisi"><img src="picture/cp 1.jfif" alt="Foto pertama"><span>Senyummu</span></span>
+        <span class="sisi belakang">Di lengkung senyummu, lelahku lupa caranya tinggal.</span>
+      </span></button>
+      <button class="foto"><span class="isi">
+        <span class="sisi"><img src="picture/cp 2.jfif" alt="Foto kedua"><span>Hari itu</span></span>
+        <span class="sisi belakang">Hari yang biasa, namun hatiku enggan beranjak darinya.</span>
+      </span></button>
+      <button class="foto"><span class="isi">
+        <span class="sisi"><img src="picture/cp 3.jfif" alt="Foto ketiga"><span>Teduhmu</span></span>
+        <span class="sisi belakang">Sepasang mata yang teduh, tempat gaduhku menjadi diam.</span>
+      </span></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Nyalakan doa-doa kita</h2>
+    <div id="langit" role="button" aria-label="Nyalakan doa" tabindex="0"><p id="harapan" aria-live="polite"></p></div>
+    <ul id="daftar" hidden>
+      <li>Semoga sehat setia memelukmu, Jemina</li>
+      <li>Semoga lelahmu luruh, berganti bahagia</li>
+      <li>Semoga mimpimu mekar pada waktunya</li>
+      <li>Semoga tawa kita tak kenal kata usai</li>
+      <li>Semoga esok, masih aku tempatmu pulang</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sepucuk surat di ujung tahun</h2>
+    <div class="surat">
+      <p id="surat">Untuk Jemina,
+
+Seperti hujan yang tak pernah bertanya mengapa tanah menunggunya, begitulah aku pulang kepadamu. Pelan, tanpa banyak suara, namun selalu sampai.
+
+Jika tahun ini boleh kututup dengan satu doa, biarlah namamu yang kusebut paling lama. Dan bila takdir berbaik hati, izinkan aku menua di sebelah teduhmu.
+
+Udeputi</p>
+      <svg class="penulis" viewBox="0 0 110 80" aria-hidden="true">
+        <g fill="none" stroke="#a98c7d" stroke-width="3" stroke-linecap="round"><path d="M14 36 18 76M17 58h25l2 18"/></g>
+        <g fill="none" stroke="#3a3240" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M29 30v24" stroke-width="12"/><path d="M29 54h21l-3 21h8" stroke-width="7"/>
+          <path d="M45 46h50M88 46v30" stroke-width="3"/>
+          <path class="tangan" d="M31 32 40 43 58 43" stroke-width="5"/>
+          <circle cx="86" cy="18" r="11" stroke-width="2.5"/><path class="jarum" d="M86 18v-7" stroke-width="2"/><path d="M86 18h5" stroke-width="2"/>
+        </g>
+        <circle cx="31" cy="14" r="8" fill="#3a3240"/><path d="M55 45l8-4h11l-6 4z" fill="#fff" stroke="#a98c7d"/>
+      </svg>
+    </div>
+    <h2>Maukah kau menua setahun lagi bersamaku?</h2>
+    <div class="jawab">      <button id="mau" data-tele="https://t.me/udeputi">Mau banget</button><button id="tidak">Nggak dulu</button></div>
+    <p id="balasan" aria-live="polite" data-teks="Maka biarlah tahun yang baru bermula dari kita. Selamat tahun baru, kasihku."></p>
+    <a id="ketele" target="_blank" rel="noopener" hidden>Buka Telegram Udeputi</a>
+  </section>
+</main>
+
+<nav>
+  <button id="mundur">Kembali</button>
+  <div class="titik"><i></i><i></i><i></i><i></i></div>
+  <button id="maju">Lanjut</button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
