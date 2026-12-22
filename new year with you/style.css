@@ -149,3 +149,11 @@ section{min-height:100%;gap:.9rem}
 .penulis .jarum{transform-origin:86px 18px;animation:putar 8s linear infinite}
 .penulis.sibuk .tangan{animation-duration:.12s}
 .penulis.sibuk .jarum{animation-duration:.9s}
+.sisi img{object-fit:contain;background:transparent}
+.foto{height:290px}
+.sisi img{height:230px}
+@media (max-width:600px){
+  .foto{max-width:100px;height:168px}
+  .sisi img{height:136px}
+}
+.sisi img{object-fit:contain;background:var(--kertas)}
