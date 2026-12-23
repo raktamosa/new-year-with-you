@@ -15,23 +15,134 @@ function buka(n) {
 $('#maju').onclick = () => buka(posisi + 1);
 $('#mundur').onclick = () => buka(posisi - 1);
 
-function putar() {
-  lagu.play().then(() => $('#musik').textContent = 'Jeda lagu')
-    .catch(() => $('#musik').textContent = 'Putar lagu');
-}
-$('#musik').onclick = () => {
-  if (lagu.paused) {
-    dijeda = false;
-    return putar();
-  }
-  dijeda = true;
-  lagu.pause();
-  $('#musik').textContent = 'Putar lagu';
-};
-
+const musik = $('#musik');
 let dijeda = false;
+
+const panel = $('#panel'), geserVolume = $('#volume');
+lagu.volume = .5;
+const volumeTerkunci = lagu.volume !== .5;
+let konteks, penguat;
+
+function aturVolume() {
+  const v = geserVolume.value / 100;
+  geserVolume.style.setProperty('--isi', geserVolume.value + '%');
+  if (penguat) penguat.gain.value = v;
+  else lagu.volume = v;
+}
+function sambung() {
+  const Audio2 = window.AudioContext || window.webkitAudioContext;
+  if (!volumeTerkunci || !Audio2 || !location.protocol.startsWith('http')) return;
+  if (!konteks) {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    konteks = new Audio2();
+    penguat = konteks.createGain();
+    konteks.createMediaElementSource(lagu).connect(penguat).connect(konteks.destination);
+    aturVolume();
+  }
+  if (konteks.state !== 'running') konteks.resume();
+}
+geserVolume.oninput = () => { sambung(); aturVolume(); };
+aturVolume();
+
+function taruhPanel() {
+  const b = $('#batas').getBoundingClientRect();
+  const x = parseFloat(musik.style.left), y = parseFloat(musik.style.top);
+  panel.style.left = sisi ? 'auto' : x + musik.offsetWidth + 8 + 'px';
+  panel.style.right = sisi ? document.documentElement.clientWidth - x + 8 + 'px' : 'auto';
+  panel.style.top = jepit(y + musik.offsetHeight / 2, b.top + 31, b.bottom - 31) + 'px';
+  panel.style.setProperty('--geser', sisi ? '36px' : '-36px');
+}
+function bukaPanel(ya) {
+  if (ya) taruhPanel();
+  panel.classList.toggle('buka', ya);
+  musik.setAttribute('aria-expanded', ya);
+}
+$('#jeda').onclick = () => {
+  dijeda = !lagu.paused;
+  if (lagu.paused) putar();
+  else lagu.pause();
+};
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest('#panel, #musik')) bukaPanel(false);
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') bukaPanel(false);
+});
+
+function putar() {
+  sambung();
+  lagu.play().catch(() => {});
+}
+function tandai() {
+  musik.classList.toggle('main', !lagu.paused);
+  $('#jeda').classList.toggle('main', !lagu.paused);
+  $('#jeda').setAttribute('aria-label', lagu.paused ? 'Putar lagu' : 'Jeda lagu');
+}
+lagu.onplay = lagu.onpause = tandai;
+
+let pegang = null, digeser = false, sisi = 1, tinggi = 0;
+
+function rentang() {
+  const r = $('#batas').getBoundingClientRect();
+  return {
+    kiri: r.left,
+    kanan: r.right - musik.offsetWidth,
+    atas: r.top,
+    bawah: r.bottom - musik.offsetHeight
+  };
+}
+const jepit = (v, min, max) => Math.max(min, Math.min(v, max));
+
+function taruh(x, y) {
+  musik.style.left = x + 'px';
+  musik.style.top = y + 'px';
+}
+function tempel() {
+  const b = rentang();
+  taruh(sisi ? b.kanan : b.kiri, jepit(b.atas + tinggi * (b.bawah - b.atas), b.atas, b.bawah));
+}
+
+musik.onpointerdown = e => {
+  if (pegang || e.button !== 0) return;
+  const r = musik.getBoundingClientRect();
+  digeser = false;
+  pegang = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top };
+  musik.setPointerCapture(e.pointerId);
+};
+musik.onpointermove = e => {
+  if (!pegang || e.pointerId !== pegang.id) return;
+  if (!digeser && Math.hypot(e.clientX - pegang.x, e.clientY - pegang.y) < 8) return;
+  digeser = true;
+  bukaPanel(false);
+  musik.classList.add('diseret');
+  const b = rentang();
+  taruh(jepit(e.clientX - pegang.dx, b.kiri, b.kanan), jepit(e.clientY - pegang.dy, b.atas, b.bawah));
+};
+function lepas(e) {
+  if (!pegang || e.pointerId !== pegang.id) return;
+  pegang = null;
+  if (!digeser) return;
+  musik.classList.remove('diseret');
+  const b = rentang(), r = musik.getBoundingClientRect();
+  sisi = r.left + r.width / 2 > (b.kiri + b.kanan + r.width) / 2 ? 1 : 0;
+  tinggi = jepit((parseFloat(musik.style.top) - b.atas) / Math.max(1, b.bawah - b.atas), 0, 1);
+  tempel();
+}
+musik.onpointerup = musik.onpointercancel = musik.onlostpointercapture = lepas;
+
+musik.onclick = e => {
+  if (digeser && e.detail !== 0) return;
+  bukaPanel(!panel.classList.contains('buka'));
+};
+addEventListener('resize', () => { tempel(); taruhPanel(); });
+$('#tutup').onclick = () => {
+  bukaPanel(false);
+  musik.focus({ preventScroll: true });
+};
+tempel();
+
 document.addEventListener('click', e => {
-  if (lagu.paused && !dijeda && e.target.closest('button:not(#musik), #langit, .surat')) putar();
+  if (lagu.paused && !dijeda && !e.target.closest('#musik, #panel') && e.target.closest('button, #langit, .surat')) putar();
 }, true);
 
 $('#hati').onclick = () => { hujanHati(18); buka(1); };

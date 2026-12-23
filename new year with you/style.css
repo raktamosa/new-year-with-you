@@ -41,7 +41,6 @@ button:disabled{opacity:.4;cursor:default}
 
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:1rem;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom))}
 .titik{display:flex;gap:8px}.titik i{width:10px;height:10px;border-radius:9px;background:#fff5;transition:.4s}.titik i.on{width:28px;background:var(--pipi)}
-#musik{position:fixed;top:calc(.8rem + env(safe-area-inset-top));right:.8rem;z-index:5;padding:.3rem 1rem}
 .melayang{position:fixed;bottom:-40px;pointer-events:none;animation:naik 4s linear forwards;color:var(--pipi);z-index:4}
 @keyframes naik{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -177,3 +176,25 @@ button,#ketele:not([hidden]){background:var(--lampu);color:#fff;box-shadow:0 8px
 .titik i{background:#66404f33}
 .titik i.on{background:var(--lampu)}
 .surat{cursor:pointer}
+#batas{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));left:calc(10px + env(safe-area-inset-left));visibility:hidden;pointer-events:none}
+#musik,#musik:hover{position:fixed;z-index:5;width:56px;height:56px;padding:0;border-radius:50%;background:none;box-shadow:0 8px 20px #66404f4d;transform:none;line-height:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:left .45s cubic-bezier(.2,1.3,.4,1),top .45s cubic-bezier(.2,1.3,.4,1),scale .2s,opacity .3s}
+#musik svg{width:100%;height:100%;pointer-events:none;animation:putar 4s linear infinite;animation-play-state:paused}
+#musik.main svg{animation-play-state:running}
+#musik.diseret{cursor:grabbing;scale:1.12;transition:scale .2s}
+#panel{position:fixed;z-index:6;--lebar:min(272px,calc(100vw - 86px));translate:var(--geser,36px) -50%;width:56px;height:30px;overflow:hidden;display:flex;justify-content:center;align-items:center;border-radius:40px;background:#24141b;color:#fff;box-shadow:0 10px 30px #24141b55;opacity:0;visibility:hidden;transition:translate .4s cubic-bezier(.4,0,.2,1),width .4s cubic-bezier(.4,0,.2,1),height .4s cubic-bezier(.4,0,.2,1),opacity .2s ease .2s,visibility 0s .4s}
+#panel.buka{width:var(--lebar);height:62px;translate:0 -50%;opacity:1;visibility:visible;transition:translate .55s cubic-bezier(.25,1.45,.4,1),width .6s cubic-bezier(.25,1.45,.4,1),height .55s cubic-bezier(.25,1.6,.4,1),opacity .15s,visibility 0s}
+#dalam{flex:none;width:var(--lebar);display:flex;align-items:center;gap:10px;padding:0 10px 0 11px;text-align:left;opacity:0;filter:blur(8px);scale:.7;transition:opacity .15s,filter .2s,scale .3s}
+#panel.buka #dalam{opacity:1;filter:blur(0);scale:1;transition:opacity .3s ease .12s,filter .4s ease .12s,scale .55s cubic-bezier(.25,1.4,.4,1) .08s}
+#dalam>div{flex:1;min-width:0}
+#panel p{font:400 14px/1.2 Gloock,serif;white-space:nowrap}
+#jeda,#jeda:hover{flex:none;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;background:#ffffff1f;box-shadow:none;transform:none}
+#jeda:active{scale:.9}
+#jeda::before{content:"";width:13px;height:14px;margin-left:3px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+#jeda.main::before{width:4px;margin:0;background:none;clip-path:none;border:solid #fff;border-width:0 4px}
+#volume{display:block;width:100%;height:22px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+#volume::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#f3a9ba var(--isi,80%),#ffffff33 var(--isi,80%))}
+#volume::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4px;border-radius:50%;background:#fff}
+#volume::-moz-range-track{height:4px;border-radius:4px;background:#ffffff33}
+#volume::-moz-range-progress{height:4px;background:#f3a9ba}
+#volume::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+#tutup,#tutup:hover{flex:none;width:28px;height:28px;padding:0;border-radius:50%;background:#ffffff1f;color:#fff;box-shadow:none;transform:none;font:400 13px/28px sans-serif}

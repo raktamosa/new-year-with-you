@@ -9,9 +9,34 @@
 </head>
 <body data-tujuan="2027-01-01T00:00:00">
 
-<audio id="lagu" src="music/about you.mp3" loop></audio>
+<audio id="lagu" src="music/i wanna be yours.mp3" loop></audio>
 <canvas id="kanvas"></canvas>
-<button id="musik">Putar lagu</button>
+<div id="batas" aria-hidden="true"></div>
+<button id="musik" type="button" aria-label="Buka pemutar lagu" aria-expanded="false" aria-controls="panel">
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="30" fill="#b4546f" stroke="#fff" stroke-width="3"/>
+    <circle cx="32" cy="32" r="23" fill="none" stroke="#fff5" stroke-width="1"/>
+    <rect x="11" y="22" width="42" height="20" rx="10" fill="#fffafa"/>
+    <g fill="none" stroke="#66404f" stroke-width="3">
+      <circle cx="21" cy="32" r="5.5" stroke-dasharray="3.8 1.96"/>
+      <circle cx="43" cy="32" r="5.5" stroke-dasharray="3.8 1.96"/>
+    </g>
+    <path d="M32 27c-7-5-2-10 0-6 2-4 7 1 0 6Z" fill="#fff"/>
+    <rect x="27" y="29" width="10" height="6" rx="1" fill="#e59cae"/>
+    <path d="M23 49h18l3 6H20Z" fill="#fffafa"/>
+  </svg>
+</button>
+
+<div id="panel" role="group" aria-label="Pemutar lagu">
+  <div id="dalam">
+    <button id="jeda" type="button" aria-label="Putar lagu"></button>
+    <div>
+      <p>I Wanna Be Yours</p>
+      <input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume">
+    </div>
+    <button id="tutup" type="button" aria-label="Tutup pemutar">✕</button>
+  </div>
+</div>
 
 <main>
   <section class="aktif">
@@ -21,7 +46,6 @@
       <div><b>0</b>hari</div><div><b>0</b>jam</div><div><b>0</b>menit</div><div><b>0</b>detik</div>
     </div>
     <button id="hati" aria-label="Buka hadiahnya"><svg viewBox="0 0 100 70" aria-hidden="true"><rect x="2" y="2" width="96" height="66" rx="6" fill="#fffdfd"/><path d="M4 66 44 34M96 66 56 34M4 5 50 43 96 5" fill="none" stroke="#e6c3cb" stroke-width="2"/><path d="M50 53C30 40 40 26 50 36C60 26 70 40 50 53Z" fill="#e99aaa"/></svg></button>
-    <p>Bukalah perlahan, ada hati di dalamnya</p>
   </section>
 
   <section>
@@ -77,8 +101,8 @@ Udeputi</p>
         <circle cx="31" cy="14" r="8" fill="#3a3240"/><path d="M55 45l8-4h11l-6 4z" fill="#fff" stroke="#a98c7d"/>
       </svg>
     </div>
-    <h2>Maukah kau menua setahun lagi bersamaku?</h2>
-    <div class="jawab">      <button id="mau" data-tele="https://t.me/udepui">Mau banget</button><button id="tidak">Nggak dulu</button></div>
+    <h2>Masih mau bareng sama aku kan?</h2>
+    <div class="jawab">      <button id="mau" data-tele="https://t.me/udepui">Mau</button><button id="tidak">Nggak</button></div>
     <p id="balasan" aria-live="polite" data-teks="Maka biarlah tahun yang baru bermula dari kita. Selamat tahun baru, kasihku."></p>
     <a id="ketele" target="_blank" rel="noopener" hidden>Hubungi aku</a>
   </section>
