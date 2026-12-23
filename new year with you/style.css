@@ -198,3 +198,29 @@ button,#ketele:not([hidden]){background:var(--lampu);color:#fff;box-shadow:0 8px
 #volume::-moz-range-progress{height:4px;background:#f3a9ba}
 #volume::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
 #tutup,#tutup:hover{flex:none;width:28px;height:28px;padding:0;border-radius:50%;background:#ffffff1f;color:#fff;box-shadow:none;transform:none;font:400 13px/28px sans-serif}
+.sisi img{filter:grayscale(1)}
+
+#langit{position:relative}
+.ketuk{position:absolute;bottom:14%;left:50%;translate:-50% 0;white-space:nowrap;pointer-events:none;padding:.3rem 1.2rem;border-radius:40px;background:var(--lampu);color:#fff;font:400 1.05rem Kalam,cursive;animation:ketuk 1s ease-in-out infinite}
+.ketuk::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--lampu);animation:riak 1s ease-out infinite}
+@keyframes ketuk{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.08)}}
+@keyframes riak{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.5,1.9)}}
+#langit.disentuh .ketuk{display:none}
+
+.surat{box-shadow:none}
+
+#balasan,.diterima #balasan{font-family:Nunito,system-ui,sans-serif;font-weight:600}
+.diterima #balasan{font-size:1.35rem;line-height:1.6}
+#ketele:not([hidden]){font:700 1.1rem/1.7 Nunito,system-ui,sans-serif}
+
+@media (min-width:601px){
+  section:nth-of-type(4){gap:1rem}
+  section:nth-of-type(4) .surat{max-width:520px;padding:1.6rem 2rem 1rem;rotate:0deg;border-radius:14px;border:1px solid #f0dde1}
+  .diterima #balasan{max-width:520px;margin-top:.4rem;font-size:1.45rem;line-height:1.6}
+}
+
+.diterima #balasan{white-space:pre-line;text-wrap:balance;width:100%}
+@media (max-width:600px){
+  section:nth-of-type(4) .surat{width:100%;max-width:300px;rotate:0deg;border-radius:14px;border:1px solid #f0dde1}
+  .diterima #balasan{max-width:300px;margin-top:.6rem;font-size:1.2rem;line-height:1.7}
+}
